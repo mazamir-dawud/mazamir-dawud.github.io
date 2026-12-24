@@ -152,6 +152,13 @@ legend{font:700 27px/1.4 var(--k);padding:0;margin-bottom:18px;float:right;width
 .send{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.send .btn{min-width:min(100%,280px);min-height:62px;font-size:20px}
 .hp{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);pointer-events:none}
 
+.how{display:flex;align-items:center;gap:20px;max-width:460px;margin-top:28px;padding:12px;border-radius:24px;background:var(--deep);color:#fff;text-decoration:none}
+.how i{position:relative;flex:none;width:84px;height:112px;border-radius:14px;background:url(kayfa_s.jpg) 50%/cover}
+.how i::before{content:"";position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--sun)}
+.how i::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;translate:2px 0;border:9px solid transparent;border-left:15px solid #fff;border-right:0}
+.how b{display:block;font-weight:600;font-size:20px;line-height:1.5}.how span{font-size:16px}
+.howv{display:block;width:min(100%,340px);aspect-ratio:9/16;margin-top:28px;border-radius:24px;background:#eee3bf}
+
 /* upload */
 .up{position:fixed;z-index:20;inset:0;background:var(--deep);color:#fff;display:none;overflow:auto;padding:24px 20px 36px}
 .up.on{display:grid;align-content:center;justify-items:center;text-align:center}
@@ -275,6 +282,7 @@ fieldset+fieldset{margin-top:34px;padding-top:30px}.pick{gap:12px}.pick>.opt>spa
 
 <section class="reg" id="register"><div class="wrap">
   <h2>التسجيل</h2><p>املأ معلوماتك وارفع الفيديو من هنا مباشرة. لا تحتاج إلى حساب. <span class="when" data-when></span></p>
+  <a class="how" id="how" href="kayfa.mp4"><i aria-hidden="true"></i><span><b>شاهد طريقة التسجيل</b>ست خطوات في 46 ثانية</span></a>
   <form id="form" novalidate>
     <fieldset><legend>معلوماتك</legend><div class="g">
       <div class="f"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" maxlength="80"><div class="err"></div></div>
@@ -415,6 +423,13 @@ const pave = () => {
 let put = pave(), arrived = calm; put(calm ? 1 : 0); new ResizeObserver(() => { put = pave(); put(arrived ? 1 : 0); }).observe(road);
 document.fonts?.ready.then(() => { put = pave(); put(arrived ? 1 : 0); });
 if (!calm) once(road, () => { arrived = true; run(1800, (k) => put(k)); });
+
+/* ---------- the short film on how to register ---------- */
+$('#how').addEventListener('click', (e) => {
+  e.preventDefault(); const v = document.createElement('video');
+  Object.assign(v, { className: 'howv', src: 'kayfa.mp4', poster: 'kayfa.jpg', controls: true, playsInline: true, autoplay: true }); v.setAttribute('aria-label', 'طريقة التسجيل في الموقع');
+  e.currentTarget.replaceWith(v); v.focus(); v.play().catch(() => {});
+});
 
 /* ---------- phone: the button follows until the form ---------- */
 const bar = $('#bar'), hide = new Set([1]);
